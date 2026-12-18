@@ -47,3 +47,12 @@ Ensuite : `https://ivoiretech.ci` pour les clients, `https://ivoiretech.ci/admin
 - Chaque modification de code envoyée sur GitHub (bouton « Sync » dans VS Code) met le site à jour automatiquement.
 - Les produits, photos et réglages modifiés dans /admin sont enregistrés dans Supabase, pas dans le code.
 - Ne communiquez jamais la clé `service_role` ni le mot de passe admin.
+
+## Où en sommes-nous ? (18 décembre 2026)
+- [x] Code sur GitHub (dépôt privé ivoiretech-next)
+- [x] Supabase : projet créé, `schema.sql` exécuté, clés dans `.env.local`, catalogue importé (12 produits + réglages)
+- [x] Vercel : dépôt importé (écran « New Project »)
+- [ ] Vercel : ajouter les 3 variables (Environment Variables > **Import .env** > choisir `.env.local`) : ADMIN_PASSWORD, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
+- [ ] Vercel : cliquer sur **Deploy**, puis vérifier l'adresse .vercel.app
+- [ ] Changer le mot de passe admin (il est apparu sur une capture)
+- [ ] Passer en offre Pro avant de vendre, puis acheter le nom de domaine ivoiretech.ci
