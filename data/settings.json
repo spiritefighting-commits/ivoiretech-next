@@ -1,0 +1,35 @@
+{
+  "phoneDisplay": "07 15 98 75 80",
+  "whatsapp": "2250715987580",
+  "address": "Gare de Bassam, centre commercial, Treichville, Abidjan",
+  "hours": "[HORAIRES À COMPLÉTER]",
+  "rccm": "[RCCM À COMPLÉTER]",
+  "announcement": "Boutique à Treichville · Livraison à Abidjan",
+  "zones": [
+    {
+      "id": "retrait",
+      "label": "Retrait en boutique (Treichville)",
+      "fee": 0
+    },
+    {
+      "id": "abidjan-sud",
+      "label": "Abidjan Sud (Treichville, Marcory, Koumassi, Port-Bouët)",
+      "fee": null
+    },
+    {
+      "id": "abidjan-nord",
+      "label": "Abidjan Nord (Plateau, Adjamé, Cocody, Abobo, Yopougon)",
+      "fee": null
+    },
+    {
+      "id": "peripherie",
+      "label": "Périphérie (Bingerville, Anyama, Songon, Grand-Bassam)",
+      "fee": null
+    },
+    {
+      "id": "interieur",
+      "label": "Intérieur du pays (expédition)",
+      "fee": null
+    }
+  ]
+}

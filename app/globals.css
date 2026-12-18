@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  /* Palette claire, bleu action */
+  --color-night: #ffffff;
+  --color-panel: #ffffff;
+  --color-ink: #1c2b33;
+  --color-mute: #5f6b76;
+  --color-soft: #3b4a55;
+  --color-line: #d5dde5;
+  --color-pearl: #f1f5f8;
+  --color-orange: #0064e0;
+  --color-orange-text: #005bce;
+  --color-green: #0a7a4a;
+  --color-green-text: #0a7a4a;
+  --color-whatsapp: #128c4a;
+}
+
+html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+body { background: #f7faff; color: var(--color-ink); }
+
+.kita {
+  background: repeating-linear-gradient(90deg, #f77f00 0 28px, #1d1d1f 28px 32px, #009e60 32px 60px, #1d1d1f 60px 64px, #f5f5f7 64px 92px, #1d1d1f 92px 96px);
+}
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: 0 1.5rem; border-radius: 999px; font-weight: 600; transition: transform .15s, opacity .15s; }
+.btn:active { transform: scale(.98); }
+.btn-orange { background: var(--color-orange); color: #fff; }
+.btn-orange:hover { background: #0052b5; }
+.btn-dark { background: #1c2b33; color: #fff; }
+.btn-wa { background: var(--color-whatsapp); color: #fff; }
+.btn-ghost { border: 1px solid var(--color-line); background: transparent; color: var(--color-ink); }
+.field { display: block; width: 100%; min-height: 48px; padding: 0 .875rem; border-radius: 12px; border: 1px solid var(--color-line); background: #fff; color: var(--color-ink); font-size: 16px; }
+.field:focus, .btn:focus-visible, a:focus-visible { outline: 2px solid #0077c8; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

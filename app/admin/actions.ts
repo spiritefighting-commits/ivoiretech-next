@@ -1,0 +1,183 @@
+"use server";
+import { randomBytes } from "crypto";
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { checkPassword, endSession, requireAdmin, startSession } from "@/lib/auth";
+import { CATEGORIES, type Product, type Variant } from "@/lib/catalogue";
+import { getAllProducts, getSettings, saveImage, saveProducts, saveSettings } from "@/lib/store";
+import type { DeliveryZone } from "@/lib/site";
+
+export type FormState = { error?: string; ok?: string } | undefined;
+
+// ---------- Connexion ----------
+const failures = new Map<string, { n: number; until: number }>();
+
+export async function login(_: FormState, form: FormData): Promise<FormState> {
+  const key = "admin";
+  const f = failures.get(key);
+  if (f && f.until > Date.now()) return { error: "Trop d'essais. Réessayez dans une minute." };
+  const pw = String(form.get("password") ?? "");
+  if (!checkPassword(pw)) {
+    const n = (f?.n ?? 0) + 1;
+    failures.set(key, { n, until: n >= 5 ? Date.now() + 60_000 : 0 });
+    await new Promise((r) => setTimeout(r, 800));
+    return { error: "Mot de passe incorrect." };
+  }
+  failures.delete(key);
+  await startSession();
+  redirect("/admin");
+}
+
+export async function logout() {
+  await endSession();
+  redirect("/admin/connexion");
+}
+
+// ---------- Produits ----------
+const slugify = (s: string) =>
+  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
+
+const toInt = (v: unknown) => {
+  const n = Number(String(v ?? "").replace(/\s/g, ""));
+  return Number.isFinite(n) && n >= 0 ? Math.round(n) : NaN;
+};
+
+const IMAGE_TYPES: Record<string, { ext: string; magic: (b: Buffer) => boolean }> = {
+  "image/jpeg": { ext: "jpg", magic: (b) => b[0] === 0xff && b[1] === 0xd8 },
+  "image/png": { ext: "png", magic: (b) => b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) },
+  "image/webp": { ext: "webp", magic: (b) => b.subarray(0, 4).toString() === "RIFF" && b.subarray(8, 12).toString() === "WEBP" },
+};
+
+async function storeImage(file: File, slug: string): Promise<string> {
+  const t = IMAGE_TYPES[file.type];
+  if (!t) throw new Error("Photo : formats acceptés JPG, PNG ou WebP.");
+  if (file.size > 5 * 1024 * 1024) throw new Error("Photo : 5 Mo maximum.");
+  const buf = Buffer.from(await file.arrayBuffer());
+  if (!t.magic(buf)) throw new Error("Photo : le fichier n'est pas une image valide.");
+  return saveImage(`${slug}-${randomBytes(4).toString("hex")}.${t.ext}`, buf, file.type);
+}
+
+export async function saveProduct(_: FormState, form: FormData): Promise<FormState> {
+  await requireAdmin();
+  try {
+    const original = String(form.get("originalSlug") ?? "");
+    const name = String(form.get("name") ?? "").trim();
+    const brand = String(form.get("brand") ?? "").trim();
+    const category = String(form.get("category") ?? "");
+    const cat = CATEGORIES.find((c) => c.slug === category);
+    if (!name || !brand) return { error: "Le nom et la marque sont obligatoires." };
+    if (!cat) return { error: "Choisissez une catégorie." };
+
+    const specs = String(form.get("specs") ?? "")
+      .split("\n").map((l) => l.trim()).filter(Boolean)
+      .map((l) => {
+        const i = l.indexOf(":");
+        const label = (i === -1 ? l : l.slice(0, i)).trim();
+        const value = i === -1 ? "" : l.slice(i + 1).trim();
+        return { label, value: value || null };
+      });
+
+    let rawVariants: { id?: string; color?: string; storage?: string; price?: unknown; oldPrice?: unknown; stock?: unknown }[] = [];
+    try { rawVariants = JSON.parse(String(form.get("variants") ?? "[]")); } catch { return { error: "Variantes illisibles." }; }
+
+    const list = await getAllProducts();
+    const existing = original ? list.find((p) => p.slug === original) : undefined;
+    if (original && !existing) return { error: "Ce produit n'existe plus." };
+
+    let slug = existing?.slug ?? slugify(`${brand} ${name}`);
+    if (!slug) return { error: "Nom de produit invalide." };
+    if (!existing) {
+      let n = 2;
+      const base = slug;
+      while (list.some((p) => p.slug === slug)) slug = `${base}-${n++}`;
+    }
+
+    const variants: Variant[] = [];
+    for (const v of rawVariants) {
+      const color = String(v.color ?? "").trim();
+      const price = toInt(v.price);
+      const stock = toInt(v.stock);
+      const old = String(v.oldPrice ?? "").trim() ? toInt(v.oldPrice) : undefined;
+      if (!color) return { error: "Chaque variante doit avoir une couleur (ou « Unique »)." };
+      if (Number.isNaN(price) || price <= 0) return { error: `Prix invalide pour la variante « ${color} ».` };
+      if (Number.isNaN(stock)) return { error: `Stock invalide pour la variante « ${color} ».` };
+      if (old !== undefined && (Number.isNaN(old) || old <= price)) return { error: `L'ancien prix de « ${color} » doit être plus élevé que le prix.` };
+      variants.push({
+        id: v.id && /^[a-z0-9-]+$/.test(v.id) ? v.id : `${slug}-${randomBytes(3).toString("hex")}`,
+        color,
+        ...(String(v.storage ?? "").trim() ? { storage: String(v.storage).trim() } : {}),
+        price,
+        ...(old !== undefined ? { oldPrice: old } : {}),
+        stock,
+      });
+    }
+    if (variants.length === 0) return { error: "Ajoutez au moins une variante avec un prix." };
+
+    let image = existing?.image ?? null;
+    if (form.get("removeImage") === "on") image = null;
+    const file = form.get("image");
+    if (file instanceof File && file.size > 0) image = await storeImage(file, slug);
+
+    const tone = String(form.get("tone") ?? "#3a3a3c");
+    const product: Product = {
+      slug, category, brand, name,
+      model: String(form.get("model") ?? "").trim() || null,
+      kind: cat.kind,
+      tone: /^#[0-9a-f]{6}$/i.test(tone) ? tone : "#3a3a3c",
+      summary: String(form.get("summary") ?? "").trim(),
+      specs, variants,
+      featured: form.get("featured") === "on",
+      isNew: form.get("isNew") === "on",
+      active: form.get("active") === "on",
+      image,
+    };
+
+    await saveProducts(existing ? list.map((p) => (p.slug === slug ? product : p)) : [product, ...list]);
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "Erreur lors de l'enregistrement." };
+  }
+  revalidatePath("/", "layout");
+  redirect("/admin/produits?ok=enregistre");
+}
+
+export async function deleteProduct(form: FormData) {
+  await requireAdmin();
+  const slug = String(form.get("slug") ?? "");
+  const list = await getAllProducts();
+  await saveProducts(list.filter((p) => p.slug !== slug));
+  revalidatePath("/", "layout");
+  redirect("/admin/produits?ok=supprime");
+}
+
+export async function toggleActive(form: FormData) {
+  await requireAdmin();
+  const slug = String(form.get("slug") ?? "");
+  const list = await getAllProducts();
+  await saveProducts(list.map((p) => (p.slug === slug ? { ...p, active: !p.active } : p)));
+  revalidatePath("/", "layout");
+}
+
+// ---------- Réglages ----------
+export async function updateSettings(_: FormState, form: FormData): Promise<FormState> {
+  await requireAdmin();
+  const current = await getSettings();
+  const whatsapp = String(form.get("whatsapp") ?? "").replace(/\D/g, "");
+  if (!/^225\d{10}$/.test(whatsapp)) return { error: "Numéro WhatsApp : format 225 suivi des 10 chiffres, ex. 2250715987580." };
+  const zones: DeliveryZone[] = current.zones.map((z) => {
+    const raw = String(form.get(`zone-${z.id}`) ?? "").trim();
+    const fee = raw === "" ? null : toInt(raw);
+    return { ...z, fee: fee === null || Number.isNaN(fee) ? null : fee };
+  });
+  await saveSettings({
+    ...current,
+    whatsapp,
+    phoneDisplay: String(form.get("phoneDisplay") ?? "").trim() || current.phoneDisplay,
+    address: String(form.get("address") ?? "").trim() || current.address,
+    hours: String(form.get("hours") ?? "").trim(),
+    rccm: String(form.get("rccm") ?? "").trim(),
+    announcement: String(form.get("announcement") ?? "").trim(),
+    zones,
+  });
+  revalidatePath("/", "layout");
+  return { ok: "Réglages enregistrés. Le site est à jour." };
+}

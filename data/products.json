@@ -1,0 +1,819 @@
+[
+  {
+    "slug": "apple-iphone-18-pro",
+    "category": "smartphones",
+    "brand": "Apple",
+    "name": "iPhone 18 Pro",
+    "model": null,
+    "kind": "phone",
+    "tone": "#4a1c24",
+    "summary": "Apple iPhone 18 Pro neuf, disponible chez IvoireTech à Treichville.",
+    "specs": [
+      {
+        "label": "Stockage",
+        "value": "256 Go"
+      },
+      {
+        "label": "Mémoire vive",
+        "value": null
+      },
+      {
+        "label": "Écran",
+        "value": null
+      },
+      {
+        "label": "Processeur",
+        "value": null
+      },
+      {
+        "label": "Batterie",
+        "value": null
+      },
+      {
+        "label": "Appareil photo",
+        "value": null
+      },
+      {
+        "label": "Garantie",
+        "value": null
+      },
+      {
+        "label": "SIM",
+        "value": "eSIM (selon facture : « eSIM N/A », à confirmer)"
+      }
+    ],
+    "variants": [
+      {
+        "id": "apple-iphone-18-pro-1",
+        "color": "Black",
+        "storage": "256 Go",
+        "price": 860000,
+        "stock": 1
+      },
+      {
+        "id": "apple-iphone-18-pro-2",
+        "color": "Burgundy",
+        "storage": "256 Go",
+        "price": 860000,
+        "stock": 1
+      },
+      {
+        "id": "apple-iphone-18-pro-3",
+        "color": "Glaciour",
+        "storage": "256 Go",
+        "price": 860000,
+        "stock": 1
+      },
+      {
+        "id": "apple-iphone-18-pro-4",
+        "color": "Silver",
+        "storage": "256 Go",
+        "price": 860000,
+        "stock": 1
+      }
+    ],
+    "featured": true,
+    "isNew": true,
+    "active": true,
+    "image": null
+  },
+  {
+    "slug": "apple-iphone-18-pro-max",
+    "category": "smartphones",
+    "brand": "Apple",
+    "name": "iPhone 18 Pro Max",
+    "model": null,
+    "kind": "phone",
+    "tone": "#2b2b2e",
+    "summary": "Apple iPhone 18 Pro Max neuf, disponible chez IvoireTech à Treichville.",
+    "specs": [
+      {
+        "label": "Stockage",
+        "value": "Selon variante"
+      },
+      {
+        "label": "Mémoire vive",
+        "value": null
+      },
+      {
+        "label": "Écran",
+        "value": null
+      },
+      {
+        "label": "Processeur",
+        "value": null
+      },
+      {
+        "label": "Batterie",
+        "value": null
+      },
+      {
+        "label": "Appareil photo",
+        "value": null
+      },
+      {
+        "label": "Garantie",
+        "value": null
+      },
+      {
+        "label": "SIM",
+        "value": "eSIM (selon facture : « eSIM N/A », à confirmer)"
+      }
+    ],
+    "variants": [
+      {
+        "id": "apple-iphone-18-pro-max-1",
+        "color": "Black",
+        "storage": "256 Go",
+        "price": 920000,
+        "stock": 1
+      },
+      {
+        "id": "apple-iphone-18-pro-max-2",
+        "color": "Burgundy",
+        "storage": "256 Go",
+        "price": 930000,
+        "stock": 1
+      },
+      {
+        "id": "apple-iphone-18-pro-max-3",
+        "color": "Glaciour",
+        "storage": "256 Go",
+        "price": 920000,
+        "stock": 1
+      },
+      {
+        "id": "apple-iphone-18-pro-max-4",
+        "color": "Silver",
+        "storage": "256 Go",
+        "price": 920000,
+        "stock": 1
+      },
+      {
+        "id": "apple-iphone-18-pro-max-5",
+        "color": "Black",
+        "storage": "1 To",
+        "price": 1350000,
+        "stock": 1
+      },
+      {
+        "id": "apple-iphone-18-pro-max-6",
+        "color": "Burgundy",
+        "storage": "1 To",
+        "price": 1350000,
+        "stock": 1
+      },
+      {
+        "id": "apple-iphone-18-pro-max-7",
+        "color": "Glaciour",
+        "storage": "1 To",
+        "price": 1350000,
+        "stock": 1
+      }
+    ],
+    "featured": true,
+    "isNew": true,
+    "active": true,
+    "image": null
+  },
+  {
+    "slug": "apple-iphone-duo",
+    "category": "smartphones",
+    "brand": "Apple",
+    "name": "iPhone Duo",
+    "model": null,
+    "kind": "phone",
+    "tone": "#d9d9de",
+    "summary": "Apple iPhone Duo neuf, disponible chez IvoireTech à Treichville.",
+    "specs": [
+      {
+        "label": "Stockage",
+        "value": "256 Go"
+      },
+      {
+        "label": "Mémoire vive",
+        "value": null
+      },
+      {
+        "label": "Écran",
+        "value": null
+      },
+      {
+        "label": "Processeur",
+        "value": null
+      },
+      {
+        "label": "Batterie",
+        "value": null
+      },
+      {
+        "label": "Appareil photo",
+        "value": null
+      },
+      {
+        "label": "Garantie",
+        "value": null
+      }
+    ],
+    "variants": [
+      {
+        "id": "apple-iphone-duo-1",
+        "color": "White",
+        "storage": "256 Go",
+        "price": 1450000,
+        "stock": 1
+      },
+      {
+        "id": "apple-iphone-duo-2",
+        "color": "Black",
+        "storage": "256 Go",
+        "price": 1450000,
+        "stock": 1
+      }
+    ],
+    "featured": false,
+    "isNew": true,
+    "active": true,
+    "image": null
+  },
+  {
+    "slug": "apple-iphone-17-pro-max",
+    "category": "smartphones",
+    "brand": "Apple",
+    "name": "iPhone 17 Pro Max",
+    "model": null,
+    "kind": "phone",
+    "tone": "#c2571a",
+    "summary": "Apple iPhone 17 Pro Max neuf, disponible chez IvoireTech à Treichville.",
+    "specs": [
+      {
+        "label": "Stockage",
+        "value": "256 Go"
+      },
+      {
+        "label": "Mémoire vive",
+        "value": null
+      },
+      {
+        "label": "Écran",
+        "value": null
+      },
+      {
+        "label": "Processeur",
+        "value": null
+      },
+      {
+        "label": "Batterie",
+        "value": null
+      },
+      {
+        "label": "Appareil photo",
+        "value": null
+      },
+      {
+        "label": "Garantie",
+        "value": null
+      },
+      {
+        "label": "Version",
+        "value": "HK (Hong Kong)"
+      }
+    ],
+    "variants": [
+      {
+        "id": "apple-iphone-17-pro-max-1",
+        "color": "Orange",
+        "storage": "256 Go",
+        "price": 800000,
+        "stock": 1
+      },
+      {
+        "id": "apple-iphone-17-pro-max-2",
+        "color": "Blue",
+        "storage": "256 Go",
+        "price": 810000,
+        "stock": 1
+      }
+    ],
+    "featured": false,
+    "isNew": true,
+    "active": true,
+    "image": null
+  },
+  {
+    "slug": "oppo-find-x10-pro-max",
+    "category": "smartphones",
+    "brand": "OPPO",
+    "name": "Find X10 Pro Max",
+    "model": null,
+    "kind": "phone",
+    "tone": "#1f3b2c",
+    "summary": "OPPO Find X10 Pro Max neuf, disponible chez IvoireTech à Treichville.",
+    "specs": [
+      {
+        "label": "Stockage",
+        "value": "512 Go"
+      },
+      {
+        "label": "Mémoire vive",
+        "value": "16 Go"
+      },
+      {
+        "label": "Écran",
+        "value": null
+      },
+      {
+        "label": "Processeur",
+        "value": null
+      },
+      {
+        "label": "Batterie",
+        "value": null
+      },
+      {
+        "label": "Appareil photo",
+        "value": null
+      },
+      {
+        "label": "Garantie",
+        "value": null
+      }
+    ],
+    "variants": [
+      {
+        "id": "oppo-find-x10-pro-max-1",
+        "color": "À préciser",
+        "storage": "512 Go",
+        "price": 980000,
+        "stock": 1
+      }
+    ],
+    "featured": false,
+    "isNew": true,
+    "active": true,
+    "image": null
+  },
+  {
+    "slug": "google-pixel-11-pro-xl",
+    "category": "smartphones",
+    "brand": "Google",
+    "name": "Pixel 11 Pro XL",
+    "model": null,
+    "kind": "phone",
+    "tone": "#3d3a35",
+    "summary": "Google Pixel 11 Pro XL neuf, disponible chez IvoireTech à Treichville.",
+    "specs": [
+      {
+        "label": "Stockage",
+        "value": "256 Go"
+      },
+      {
+        "label": "Mémoire vive",
+        "value": null
+      },
+      {
+        "label": "Écran",
+        "value": null
+      },
+      {
+        "label": "Processeur",
+        "value": null
+      },
+      {
+        "label": "Batterie",
+        "value": null
+      },
+      {
+        "label": "Appareil photo",
+        "value": null
+      },
+      {
+        "label": "Garantie",
+        "value": null
+      }
+    ],
+    "variants": [
+      {
+        "id": "google-pixel-11-pro-xl-1",
+        "color": "Black",
+        "storage": "256 Go",
+        "price": 600000,
+        "stock": 1
+      },
+      {
+        "id": "google-pixel-11-pro-xl-2",
+        "color": "Canyon",
+        "storage": "256 Go",
+        "price": 600000,
+        "stock": 1
+      },
+      {
+        "id": "google-pixel-11-pro-xl-3",
+        "color": "Fog",
+        "storage": "256 Go",
+        "price": 600000,
+        "stock": 1
+      }
+    ],
+    "featured": true,
+    "isNew": true,
+    "active": true,
+    "image": null
+  },
+  {
+    "slug": "google-pixel-9-pro-xl",
+    "category": "smartphones",
+    "brand": "Google",
+    "name": "Pixel 9 Pro XL",
+    "model": null,
+    "kind": "phone",
+    "tone": "#2f3640",
+    "summary": "Google Pixel 9 Pro XL neuf, disponible chez IvoireTech à Treichville.",
+    "specs": [
+      {
+        "label": "Stockage",
+        "value": "256 Go"
+      },
+      {
+        "label": "Mémoire vive",
+        "value": null
+      },
+      {
+        "label": "Écran",
+        "value": null
+      },
+      {
+        "label": "Processeur",
+        "value": null
+      },
+      {
+        "label": "Batterie",
+        "value": null
+      },
+      {
+        "label": "Appareil photo",
+        "value": null
+      },
+      {
+        "label": "Garantie",
+        "value": null
+      }
+    ],
+    "variants": [
+      {
+        "id": "google-pixel-9-pro-xl-1",
+        "color": "À préciser",
+        "storage": "256 Go",
+        "price": 520000,
+        "stock": 1
+      }
+    ],
+    "featured": false,
+    "isNew": true,
+    "active": true,
+    "image": null
+  },
+  {
+    "slug": "google-pixel-8",
+    "category": "smartphones",
+    "brand": "Google",
+    "name": "Pixel 8",
+    "model": null,
+    "kind": "phone",
+    "tone": "#2f3640",
+    "summary": "Google Pixel 8 neuf, disponible chez IvoireTech à Treichville.",
+    "specs": [
+      {
+        "label": "Stockage",
+        "value": "Selon variante"
+      },
+      {
+        "label": "Mémoire vive",
+        "value": null
+      },
+      {
+        "label": "Écran",
+        "value": null
+      },
+      {
+        "label": "Processeur",
+        "value": null
+      },
+      {
+        "label": "Batterie",
+        "value": null
+      },
+      {
+        "label": "Appareil photo",
+        "value": null
+      },
+      {
+        "label": "Garantie",
+        "value": null
+      }
+    ],
+    "variants": [
+      {
+        "id": "google-pixel-8-1",
+        "color": "À préciser",
+        "storage": "128 Go",
+        "price": 270000,
+        "stock": 1
+      },
+      {
+        "id": "google-pixel-8-2",
+        "color": "À préciser",
+        "storage": "256 Go",
+        "price": 320000,
+        "stock": 1
+      }
+    ],
+    "featured": false,
+    "isNew": true,
+    "active": true,
+    "image": null
+  },
+  {
+    "slug": "xiaomi-18-pro-max",
+    "category": "smartphones",
+    "brand": "Xiaomi",
+    "name": "18 Pro Max",
+    "model": null,
+    "kind": "phone",
+    "tone": "#1c1c1c",
+    "summary": "Xiaomi 18 Pro Max neuf, disponible chez IvoireTech à Treichville.",
+    "specs": [
+      {
+        "label": "Stockage",
+        "value": "512 Go"
+      },
+      {
+        "label": "Mémoire vive",
+        "value": null
+      },
+      {
+        "label": "Écran",
+        "value": null
+      },
+      {
+        "label": "Processeur",
+        "value": null
+      },
+      {
+        "label": "Batterie",
+        "value": null
+      },
+      {
+        "label": "Appareil photo",
+        "value": null
+      },
+      {
+        "label": "Garantie",
+        "value": null
+      }
+    ],
+    "variants": [
+      {
+        "id": "xiaomi-18-pro-max-1",
+        "color": "À préciser",
+        "storage": "512 Go",
+        "price": 1000000,
+        "stock": 1
+      }
+    ],
+    "featured": false,
+    "isNew": true,
+    "active": true,
+    "image": null
+  },
+  {
+    "slug": "samsung-galaxy-z-fold8",
+    "category": "smartphones",
+    "brand": "Samsung",
+    "name": "Galaxy Z Fold8",
+    "model": null,
+    "kind": "phone",
+    "tone": "#2a2a33",
+    "summary": "Samsung Galaxy Z Fold8 neuf, disponible chez IvoireTech à Treichville.",
+    "specs": [
+      {
+        "label": "Stockage",
+        "value": "Selon variante"
+      },
+      {
+        "label": "Mémoire vive",
+        "value": "12 Go"
+      },
+      {
+        "label": "Écran",
+        "value": null
+      },
+      {
+        "label": "Processeur",
+        "value": null
+      },
+      {
+        "label": "Batterie",
+        "value": null
+      },
+      {
+        "label": "Appareil photo",
+        "value": null
+      },
+      {
+        "label": "Garantie",
+        "value": null
+      },
+      {
+        "label": "Référence",
+        "value": "F971"
+      }
+    ],
+    "variants": [
+      {
+        "id": "samsung-galaxy-z-fold8-1",
+        "color": "Black",
+        "storage": "256 Go",
+        "price": 800000,
+        "stock": 1
+      },
+      {
+        "id": "samsung-galaxy-z-fold8-2",
+        "color": "Lavender",
+        "storage": "256 Go",
+        "price": 800000,
+        "stock": 1
+      },
+      {
+        "id": "samsung-galaxy-z-fold8-3",
+        "color": "Black",
+        "storage": "512 Go",
+        "price": 900000,
+        "stock": 1
+      },
+      {
+        "id": "samsung-galaxy-z-fold8-4",
+        "color": "Cream",
+        "storage": "512 Go",
+        "price": 900000,
+        "stock": 1
+      },
+      {
+        "id": "samsung-galaxy-z-fold8-5",
+        "color": "Lavender",
+        "storage": "512 Go",
+        "price": 900000,
+        "stock": 1
+      }
+    ],
+    "featured": true,
+    "isNew": true,
+    "active": true,
+    "image": null
+  },
+  {
+    "slug": "samsung-galaxy-z-fold8-ultra",
+    "category": "smartphones",
+    "brand": "Samsung",
+    "name": "Galaxy Z Fold8 Ultra",
+    "model": null,
+    "kind": "phone",
+    "tone": "#3a2f4a",
+    "summary": "Samsung Galaxy Z Fold8 Ultra neuf, disponible chez IvoireTech à Treichville.",
+    "specs": [
+      {
+        "label": "Stockage",
+        "value": "Selon variante"
+      },
+      {
+        "label": "Mémoire vive",
+        "value": "12 Go"
+      },
+      {
+        "label": "Écran",
+        "value": null
+      },
+      {
+        "label": "Processeur",
+        "value": null
+      },
+      {
+        "label": "Batterie",
+        "value": null
+      },
+      {
+        "label": "Appareil photo",
+        "value": null
+      },
+      {
+        "label": "Garantie",
+        "value": null
+      },
+      {
+        "label": "Référence",
+        "value": "F976 (256 Go)"
+      }
+    ],
+    "variants": [
+      {
+        "id": "samsung-galaxy-z-fold8-ultra-1",
+        "color": "Black",
+        "storage": "256 Go",
+        "price": 880000,
+        "stock": 1
+      },
+      {
+        "id": "samsung-galaxy-z-fold8-ultra-2",
+        "color": "Violet",
+        "storage": "256 Go",
+        "price": 880000,
+        "stock": 1
+      },
+      {
+        "id": "samsung-galaxy-z-fold8-ultra-3",
+        "color": "Cream",
+        "storage": "256 Go",
+        "price": 880000,
+        "stock": 1
+      },
+      {
+        "id": "samsung-galaxy-z-fold8-ultra-4",
+        "color": "Black",
+        "storage": "512 Go",
+        "price": 1000000,
+        "stock": 1
+      },
+      {
+        "id": "samsung-galaxy-z-fold8-ultra-5",
+        "color": "Cream",
+        "storage": "512 Go",
+        "price": 1000000,
+        "stock": 1
+      },
+      {
+        "id": "samsung-galaxy-z-fold8-ultra-6",
+        "color": "Violet",
+        "storage": "512 Go",
+        "price": 1000000,
+        "stock": 1
+      }
+    ],
+    "featured": false,
+    "isNew": true,
+    "active": true,
+    "image": null
+  },
+  {
+    "slug": "honor-magic-9-pro-max",
+    "category": "smartphones",
+    "brand": "Honor",
+    "name": "Magic 9 Pro Max",
+    "model": null,
+    "kind": "phone",
+    "tone": "#24323f",
+    "summary": "Honor Magic 9 Pro Max neuf, disponible chez IvoireTech à Treichville.",
+    "specs": [
+      {
+        "label": "Stockage",
+        "value": "512 Go"
+      },
+      {
+        "label": "Mémoire vive",
+        "value": "16 Go"
+      },
+      {
+        "label": "Écran",
+        "value": null
+      },
+      {
+        "label": "Processeur",
+        "value": null
+      },
+      {
+        "label": "Batterie",
+        "value": null
+      },
+      {
+        "label": "Appareil photo",
+        "value": null
+      },
+      {
+        "label": "Garantie",
+        "value": null
+      }
+    ],
+    "variants": [
+      {
+        "id": "honor-magic-9-pro-max-1",
+        "color": "À préciser",
+        "storage": "512 Go",
+        "price": 950000,
+        "stock": 1
+      }
+    ],
+    "featured": false,
+    "isNew": true,
+    "active": true,
+    "image": null
+  }
+]
