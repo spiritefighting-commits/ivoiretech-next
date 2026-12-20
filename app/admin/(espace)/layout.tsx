@@ -12,7 +12,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   await requireAdmin();
   return (
     <div className="min-h-screen bg-pearl lg:flex">
-      <aside className="bg-[#111214] p-4 text-white lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:shrink-0">
+      <aside className="bg-navy p-4 text-white lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:shrink-0">
         <Link href="/admin" className="block px-2 py-2"><Logo dark /></Link>
         <p className="px-2 text-xs text-white/50">Administration</p>
         <AdminNav />

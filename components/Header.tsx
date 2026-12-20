@@ -24,7 +24,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b border-black/5 bg-night/85 backdrop-blur-xl">
-      <div className="bg-[#111214] px-4 py-1.5 text-center text-xs text-[#ededee]">
+      <div className="bg-navy px-4 py-1.5 text-center text-xs text-[#ededee]">
         {settings.announcement} · WhatsApp {settings.phoneDisplay}
       </div>
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4">

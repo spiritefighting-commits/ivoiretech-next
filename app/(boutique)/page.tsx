@@ -11,21 +11,21 @@ export default async function Home() {
   const featured = PRODUCTS.filter((p) => p.featured).slice(0, 4);
   return (
     <>
-      <section className="bg-gradient-to-b from-[#eaf2ff] to-[#f7faff]">
+      <section className="hero-brand text-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:py-24">
           <div>
-            <p className="text-sm font-semibold text-orange-text">Nouveau chez IvoireTech</p>
-            <h1 className="mt-2 text-4xl font-bold tracking-tight md:text-6xl">La tech en toute clarté.</h1>
-            <p className="mt-4 max-w-md text-lg leading-relaxed text-soft">Smartphones, ordinateurs et accessoires neufs, garantis, au juste prix. En boutique à Treichville ou livrés chez vous.</p>
+            <p className="inline-block rounded-full bg-gradient-to-r from-sky to-leaf px-3 py-1 text-xs font-bold uppercase tracking-wide text-navy">Qualité · Garantie · Confiance</p>
+            <h1 className="mt-4 text-4xl font-extrabold tracking-tight md:text-6xl">La tech en toute <span className="text-brand-gradient">clarté.</span></h1>
+            <p className="mt-4 max-w-md text-lg leading-relaxed text-[#c9d6ea]">Smartphones, ordinateurs et accessoires neufs, garantis, au juste prix. En boutique à Treichville ou livrés chez vous.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/categorie/smartphones" className="btn btn-orange">Voir les smartphones</Link>
-              <a href={whatsappLink(SITE.whatsapp, "Bonjour IvoireTech, je cherche un produit.")} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">Demander sur WhatsApp</a>
+              <Link href="/categorie/smartphones" className="btn btn-light">Voir les smartphones</Link>
+              <a href={whatsappLink(SITE.whatsapp, "Bonjour IvoireTech, je cherche un produit.")} target="_blank" rel="noopener noreferrer" className="btn btn-ghost !border-white/40 !text-white">Demander sur WhatsApp</a>
             </div>
           </div>
           <div className="relative flex h-72 items-end justify-center md:h-96" aria-hidden="true">
-            <ProductVisual kind="phone" tone="#2b4c7e" className="h-56 w-40 -rotate-6 md:h-72 md:w-52" />
-            <ProductVisual kind="phone" tone="#1c2b33" className="-mx-16 h-64 w-44 md:h-80 md:w-56" />
-            <ProductVisual kind="phone" tone="#0f5e46" className="h-56 w-40 rotate-6 md:h-72 md:w-52" />
+            <ProductVisual kind="phone" tone="#2fa7ff" className="h-56 w-40 -rotate-6 md:h-72 md:w-52" />
+            <ProductVisual kind="phone" tone="#0b1f3a" className="-mx-16 h-64 w-44 md:h-80 md:w-56" />
+            <ProductVisual kind="phone" tone="#17ab67" className="h-56 w-40 rotate-6 md:h-72 md:w-52" />
           </div>
         </div>
         <div className="kita h-2" aria-hidden="true" />
@@ -52,10 +52,10 @@ export default async function Home() {
       </section>}
 
       <section className="mx-auto mt-20 grid max-w-6xl gap-4 px-4 md:grid-cols-2">
-        <div className="rounded-3xl bg-[#111214] p-10 text-white">
-          <p className="text-sm font-semibold text-orange-text">Ordinateurs</p>
+        <div className="rounded-3xl bg-navy p-10 text-white">
+          <p className="text-sm font-semibold text-sky">Ordinateurs</p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight">Travaillez et étudiez sereinement.</h2>
-          <Link href="/categorie/ordinateurs-portables" className="btn btn-orange mt-6">Voir les ordinateurs</Link>
+          <Link href="/categorie/ordinateurs-portables" className="btn btn-light mt-6">Voir les ordinateurs</Link>
           <ProductVisual kind="laptop" tone="#a7b3c2" className="mt-6 h-44 w-full" />
         </div>
         <div className="rounded-3xl bg-[#e7f4ee] p-10">
