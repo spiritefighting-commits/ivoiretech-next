@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCategory, fromPrice } from "@/lib/catalogue";
+import { getCategory, fromPrice, mainImage } from "@/lib/catalogue";
 import { getProduct, getPublicProducts } from "@/lib/store";
 import { ProductBuyBox } from "@/components/ProductBuyBox";
 import { ProductCard } from "@/components/ProductCard";
 import { SITE } from "@/lib/site";
-import { ProductImage } from "@/components/ProductImage";
 
 export async function generateStaticParams() {
   return (await getPublicProducts()).map((p) => ({ slug: p.slug }));
@@ -33,7 +32,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     name: `${p.brand} ${p.name}`,
     brand: { "@type": "Brand", name: p.brand },
     ...(p.model ? { mpn: p.model } : {}),
-    ...(p.image ? { image: p.image.startsWith("http") ? p.image : `${SITE.url}${p.image}` } : {}),
+    ...(mainImage(p) ? { image: [...new Set([mainImage(p)!, ...p.variants.map((v) => v.image).filter(Boolean) as string[]])].map((u) => (u.startsWith("http") ? u : `${SITE.url}${u}`)) } : {}),
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "XOF",
@@ -50,9 +49,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <Link href="/" className="hover:text-ink">Accueil</Link> › {cat && <Link href={`/categorie/${cat.slug}`} className="hover:text-ink">{cat.name}</Link>} › {p.name}
       </nav>
       <div className="mt-6 grid gap-10 md:grid-cols-2">
-        <div className="flex aspect-square items-center justify-center rounded-3xl bg-white p-10 shadow-[0_2px_12px_rgba(16,40,80,0.06)]">
-          <ProductImage p={p} className="h-full w-full" />
-        </div>
         <ProductBuyBox p={p} />
       </div>
 

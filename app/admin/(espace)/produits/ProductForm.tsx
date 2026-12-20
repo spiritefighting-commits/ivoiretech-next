@@ -4,8 +4,10 @@ import Link from "next/link";
 import { saveProduct } from "../../actions";
 import { CATEGORIES, type Product } from "@/lib/catalogue";
 import { ProductImage } from "@/components/ProductImage";
+import { shrinkInput } from "@/lib/compress-image";
 
-type Row = { id?: string; color: string; storage: string; price: string; oldPrice: string; stock: string };
+type Row = { k: string; id?: string; color: string; storage: string; price: string; oldPrice: string; stock: string; image?: string; preview?: string };
+const newKey = () => Math.random().toString(36).slice(2, 10);
 
 const DEFAULT_SPECS: Record<string, string[]> = {
   phone: ["Stockage", "Mémoire vive", "Écran", "Processeur", "Batterie", "Appareil photo", "Garantie"],
@@ -24,19 +26,19 @@ export function ProductForm({ product }: { product?: Product }) {
   const [category, setCategory] = useState(product?.category ?? "smartphones");
   const kind = CATEGORIES.find((c) => c.slug === category)?.kind ?? "phone";
   const [rows, setRows] = useState<Row[]>(
-    product?.variants.map((v) => ({ id: v.id, color: v.color, storage: v.storage ?? "", price: String(v.price), oldPrice: v.oldPrice ? String(v.oldPrice) : "", stock: String(v.stock) })) ??
-      [{ color: "", storage: "", price: "", oldPrice: "", stock: "1" }],
+    product?.variants.map((v) => ({ k: newKey(), id: v.id, image: v.image, color: v.color, storage: v.storage ?? "", price: String(v.price), oldPrice: v.oldPrice ? String(v.oldPrice) : "", stock: String(v.stock) })) ??
+      [{ k: newKey(), color: "", storage: "", price: "", oldPrice: "", stock: "1" }],
   );
   const [specs, setSpecs] = useState(
     product ? product.specs.map((s) => `${s.label} : ${s.value ?? ""}`).join("\n") : DEFAULT_SPECS.phone.map((l) => `${l} : `).join("\n"),
   );
   const [preview, setPreview] = useState<string | null>(null);
-  const set = (i: number, k: keyof Row, v: string) => setRows((r) => r.map((x, j) => (j === i ? { ...x, [k]: v } : x)));
+  const set = (i: number, k: keyof Row, v: string | undefined) => setRows((r) => r.map((x, j) => (j === i ? { ...x, [k]: v } : x)));
 
   return (
     <form action={action} className="grid gap-6 lg:grid-cols-[1fr_320px]">
       <input type="hidden" name="originalSlug" value={product?.slug ?? ""} />
-      <input type="hidden" name="variants" value={JSON.stringify(rows)} />
+      <input type="hidden" name="variants" value={JSON.stringify(rows.map(({ preview: _p, ...r }) => r))} />
       <div className="grid gap-6">
         <section className="grid gap-4 rounded-2xl bg-panel p-6 sm:grid-cols-2">
           <h2 className="font-semibold sm:col-span-2">Informations</h2>
@@ -59,11 +61,22 @@ export function ProductForm({ product }: { product?: Product }) {
 
         <section className="rounded-2xl bg-panel p-6">
           <div className="flex items-center justify-between"><h2 className="font-semibold">Variantes, prix et stock *</h2>
-            <button type="button" onClick={() => setRows((r) => [...r, { color: "", storage: "", price: "", oldPrice: "", stock: "1" }])} className="btn btn-ghost !min-h-9 !px-4 text-sm">+ Variante</button></div>
-          <p className="mt-1 text-xs text-mute">Prix en FCFA. « Ancien prix » seulement s'il y a une vraie promotion.</p>
+            <button type="button" onClick={() => setRows((r) => [...r, { k: newKey(), color: "", storage: "", price: "", oldPrice: "", stock: "1" }])} className="btn btn-ghost !min-h-9 !px-4 text-sm">+ Variante</button></div>
+          <p className="mt-1 text-xs text-mute">Prix en FCFA. « Ancien prix » seulement s'il y a une vraie promotion. Photo de variante facultative : sans photo, la variante utilise la photo principale.</p>
           <div className="mt-4 grid gap-3">
             {rows.map((r, i) => (
-              <div key={i} className="grid grid-cols-2 gap-2 rounded-xl bg-pearl p-3 sm:grid-cols-[1.2fr_1fr_1fr_1fr_.7fr_auto] sm:items-end">
+              <div key={r.k} className="grid grid-cols-2 gap-2 rounded-xl bg-pearl p-3 sm:grid-cols-[auto_1.2fr_1fr_1fr_1fr_.7fr_auto] sm:items-end">
+                <div className="col-span-2 flex items-center gap-2 sm:col-span-1">
+                  <label className="relative grid h-16 w-16 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-lg border border-dashed border-line bg-white text-center text-[10px] leading-tight text-mute hover:border-orange" title="Photo de cette variante">
+                    {r.preview || r.image
+                      // eslint-disable-next-line @next/next/no-img-element
+                      ? <img src={r.preview || r.image} alt={`Photo ${r.color}`} className="h-full w-full object-contain" />
+                      : <span>+ Photo</span>}
+                    <input name={`variantImage-${r.k}`} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only"
+                      onChange={async (e) => { const f = await shrinkInput(e.currentTarget); set(i, "preview", f ? URL.createObjectURL(f) : undefined); }} />
+                  </label>
+                  {(r.preview || r.image) && <button type="button" className="text-xs text-mute underline hover:text-[#b3261e]" onClick={() => setRows((x) => x.map((y, j) => (j === i ? { ...y, image: undefined, preview: undefined } : y)))}>Retirer</button>}
+                </div>
                 <label className="text-xs font-semibold">Couleur<input value={r.color} onChange={(e) => set(i, "color", e.target.value)} required placeholder="Noir" className="field mt-1 !min-h-10" /></label>
                 <label className="text-xs font-semibold">Capacité / taille<input value={r.storage} onChange={(e) => set(i, "storage", e.target.value)} placeholder="128 Go" className="field mt-1 !min-h-10" /></label>
                 <label className="text-xs font-semibold">Prix<input value={r.price} onChange={(e) => set(i, "price", e.target.value)} required inputMode="numeric" placeholder="95000" className="field mt-1 !min-h-10" /></label>
@@ -84,15 +97,15 @@ export function ProductForm({ product }: { product?: Product }) {
 
       <aside className="grid h-fit gap-6">
         <section className="rounded-2xl bg-panel p-6">
-          <h2 className="font-semibold">Photo</h2>
+          <h2 className="font-semibold">Photo principale</h2>
           <div className="mt-3 grid aspect-square place-items-center rounded-xl bg-pearl p-4">
             {preview
               // eslint-disable-next-line @next/next/no-img-element
               ? <img src={preview} alt="Aperçu" className="h-full w-full object-contain" />
               : <ProductImage p={{ image: product?.image ?? null, kind, tone: product?.tone ?? "#3a3a3c", brand: product?.brand ?? "", name: product?.name ?? "" }} className="h-full w-full" />}
           </div>
-          <input name="image" type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => { const f = e.target.files?.[0]; setPreview(f ? URL.createObjectURL(f) : null); }} className="mt-3 block w-full text-sm" />
-          <p className="mt-1 text-xs text-mute">JPG, PNG ou WebP, 5 Mo max. Fond blanc conseillé.</p>
+          <input name="image" type="file" accept="image/jpeg,image/png,image/webp" onChange={async (e) => { const f = await shrinkInput(e.currentTarget); setPreview(f ? URL.createObjectURL(f) : null); }} className="mt-3 block w-full text-sm" />
+          <p className="mt-1 text-xs text-mute">JPG, PNG ou WebP. Les grandes photos sont réduites automatiquement. Fond blanc conseillé.</p>
           {product?.image && <label className="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" name="removeImage" /> Retirer la photo actuelle</label>}
           <label className="mt-4 flex items-center justify-between text-sm">Couleur du dessin (sans photo)<input type="color" name="tone" defaultValue={product?.tone ?? "#3a3a3c"} className="h-9 w-12" /></label>
         </section>

@@ -1,7 +1,8 @@
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import type { Product } from "@/lib/catalogue";
+import { mainImage, variantImage, type Product } from "@/lib/catalogue";
+import { ProductImage } from "./ProductImage";
 import { fcfa } from "@/lib/format";
 import { whatsappLink } from "@/lib/site";
 import { useCart } from "./CartProvider";
@@ -19,10 +20,30 @@ export function ProductBuyBox({ p }: { p: Product }) {
     [p, color, storage],
   );
   const [added, setAdded] = useState(false);
+  const [shown, setShown] = useState<string | null>(null);
+  const current = shown ?? variantImage(p, v);
+  const thumbs = [...new Set([mainImage(p), ...p.variants.map((x) => x.image)].filter(Boolean) as string[])];
   const label = [v.color, v.storage].filter(Boolean).join(", ");
   const msg = `Bonjour IvoireTech, je souhaite commander : ${p.brand} ${p.name} (${label}) à ${fcfa(v.price)}. Est-il disponible ?`;
 
   return (
+    <>
+    <div>
+      <div className="flex aspect-square items-center justify-center rounded-3xl bg-white p-10 shadow-[0_2px_12px_rgba(16,40,80,0.06)]">
+        <ProductImage p={p} src={current} className="h-full w-full" />
+      </div>
+      {thumbs.length > 1 && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {thumbs.map((t) => (
+            <button key={t} onClick={() => setShown(t)} aria-label="Voir cette photo" aria-pressed={t === current}
+              className={`h-16 w-16 rounded-xl bg-white p-1 ${t === current ? "ring-2 ring-orange" : "ring-1 ring-line"}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={t} alt="" className="h-full w-full object-contain" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
     <div>
       <p className="text-sm font-medium text-mute">{p.brand}</p>
       <h1 className="mt-1 text-4xl font-bold tracking-tight">{p.name}</h1>
@@ -37,7 +58,7 @@ export function ProductBuyBox({ p }: { p: Product }) {
         <legend className="text-sm font-semibold">Couleur : <span className="font-normal text-soft">{color}</span></legend>
         <div className="mt-2 flex flex-wrap gap-2">
           {colors.map((c) => (
-            <button key={c} onClick={() => { setColor(c); setStorage(p.variants.find((x) => x.color === c)?.storage); }} aria-pressed={c === color}
+            <button key={c} onClick={() => { setShown(null); setColor(c); setStorage(p.variants.find((x) => x.color === c)?.storage); }} aria-pressed={c === color}
               className={`min-h-11 rounded-full border px-4 text-sm font-medium ${c === color ? "border-orange border-2" : "border-line"}`}>{c}</button>
           ))}
         </div>
@@ -50,7 +71,7 @@ export function ProductBuyBox({ p }: { p: Product }) {
             {storages.map((s) => {
               const sv = p.variants.find((x) => x.color === color && x.storage === s)!;
               return (
-                <button key={s} onClick={() => setStorage(s)} aria-pressed={s === storage}
+                <button key={s} onClick={() => { setShown(null); setStorage(s); }} aria-pressed={s === storage}
                   className={`rounded-2xl border p-3 text-left ${s === storage ? "border-orange border-2" : "border-line"}`}>
                   <span className="block font-semibold">{s}</span><span className="text-sm text-mute">{fcfa(sv.price)}</span>
                 </button>
@@ -72,5 +93,6 @@ export function ProductBuyBox({ p }: { p: Product }) {
         <li>Paiement à la livraison</li>
       </ul>
     </div>
+    </>
   );
 }

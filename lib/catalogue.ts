@@ -20,7 +20,7 @@ export const CATEGORIES: Category[] = [
   { slug: "accessoires-tech", name: "Accessoires tech", kind: "accessory", blurb: "Chargeurs, coques, batteries." },
 ];
 
-export type Variant = { id: string; color: string; storage?: string; price: number; oldPrice?: number; stock: number };
+export type Variant = { id: string; color: string; storage?: string; price: number; oldPrice?: number; stock: number; image?: string };
 
 export type Product = {
   slug: string;
@@ -42,3 +42,9 @@ export type Product = {
 export const getCategory = (slug: string) => CATEGORIES.find((c) => c.slug === slug);
 export const fromPrice = (p: Product) => (p.variants.length ? Math.min(...p.variants.map((v) => v.price)) : 0);
 export const totalStock = (p: Product) => p.variants.reduce((n, v) => n + v.stock, 0);
+
+// Photo principale du produit, sinon la première photo de variante.
+export const mainImage = (p: Pick<Product, "image"> & { variants?: Variant[] }) => p.image ?? p.variants?.find((v) => v.image)?.image ?? null;
+// Photo à montrer pour une variante : la sienne, sinon une de la même couleur, sinon la photo principale.
+export const variantImage = (p: Product, v: Variant) =>
+  v.image ?? p.variants.find((x) => x.color === v.color && x.image)?.image ?? mainImage(p);

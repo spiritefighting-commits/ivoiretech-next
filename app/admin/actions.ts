@@ -77,7 +77,7 @@ export async function saveProduct(_: FormState, form: FormData): Promise<FormSta
         return { label, value: value || null };
       });
 
-    let rawVariants: { id?: string; color?: string; storage?: string; price?: unknown; oldPrice?: unknown; stock?: unknown }[] = [];
+    let rawVariants: { k?: string; id?: string; image?: string; color?: string; storage?: string; price?: unknown; oldPrice?: unknown; stock?: unknown }[] = [];
     try { rawVariants = JSON.parse(String(form.get("variants") ?? "[]")); } catch { return { error: "Variantes illisibles." }; }
 
     const list = await getAllProducts();
@@ -92,6 +92,8 @@ export async function saveProduct(_: FormState, form: FormData): Promise<FormSta
       while (list.some((p) => p.slug === slug)) slug = `${base}-${n++}`;
     }
 
+    // Photos déjà enregistrées pour ce produit : seules celles-ci peuvent être conservées telles quelles.
+    const knownImages = new Set([existing?.image, ...(existing?.variants.map((x) => x.image) ?? [])].filter(Boolean) as string[]);
     const variants: Variant[] = [];
     for (const v of rawVariants) {
       const color = String(v.color ?? "").trim();
@@ -102,6 +104,9 @@ export async function saveProduct(_: FormState, form: FormData): Promise<FormSta
       if (Number.isNaN(price) || price <= 0) return { error: `Prix invalide pour la variante « ${color} ».` };
       if (Number.isNaN(stock)) return { error: `Stock invalide pour la variante « ${color} ».` };
       if (old !== undefined && (Number.isNaN(old) || old <= price)) return { error: `L'ancien prix de « ${color} » doit être plus élevé que le prix.` };
+      let vImage = typeof v.image === "string" && knownImages.has(v.image) ? v.image : undefined;
+      const vFile = v.k && /^[a-z0-9]{1,16}$/.test(v.k) ? form.get(`variantImage-${v.k}`) : null;
+      if (vFile instanceof File && vFile.size > 0) vImage = await storeImage(vFile, slug);
       variants.push({
         id: v.id && /^[a-z0-9-]+$/.test(v.id) ? v.id : `${slug}-${randomBytes(3).toString("hex")}`,
         color,
@@ -109,6 +114,7 @@ export async function saveProduct(_: FormState, form: FormData): Promise<FormSta
         price,
         ...(old !== undefined ? { oldPrice: old } : {}),
         stock,
+        ...(vImage ? { image: vImage } : {}),
       });
     }
     if (variants.length === 0) return { error: "Ajoutez au moins une variante avec un prix." };
