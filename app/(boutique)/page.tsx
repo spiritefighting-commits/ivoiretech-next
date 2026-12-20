@@ -1,68 +1,24 @@
 import Link from "next/link";
-import { CATEGORIES, fromPrice } from "@/lib/catalogue";
+import { CATEGORIES } from "@/lib/catalogue";
 import { getPublicProducts, getSettings } from "@/lib/store";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductVisual } from "@/components/ProductVisual";
-import { ProductImage } from "@/components/ProductImage";
 import { HeroCarousel } from "@/components/HeroCarousel";
-import { LogoMark } from "@/components/Logo";
-import { fcfa } from "@/lib/format";
-import { whatsappLink } from "@/lib/site";
+import { defaultBanners } from "@/lib/site";
+import { HeroSlide } from "@/components/HeroSlide";
 
 export default async function Home() {
   const [PRODUCTS, SITE] = await Promise.all([getPublicProducts(), getSettings()]);
   const promos = PRODUCTS.filter((p) => p.variants.some((v) => v.oldPrice)).slice(0, 4);
   const featured = PRODUCTS.filter((p) => p.featured).slice(0, 4);
   const top = featured[0] ?? PRODUCTS[0];
+  const banners = (SITE.banners ?? defaultBanners(SITE, top?.slug ?? null))
+    .filter((b) => b.active && (!b.product || PRODUCTS.some((p) => p.slug === b.product)));
   return (
     <>
-      <HeroCarousel slides={[
-        <div key="s1" className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:py-24">
-          <div>
-            <p className="inline-block rounded-full bg-gradient-to-r from-sky to-leaf px-3 py-1 text-xs font-bold uppercase tracking-wide text-navy">Qualité · Garantie · Confiance</p>
-            <h1 className="mt-4 text-4xl font-extrabold tracking-tight md:text-6xl">La tech en toute <span className="text-brand-gradient">clarté.</span></h1>
-            <p className="mt-4 max-w-md text-lg leading-relaxed text-[#c9d6ea]">Smartphones, ordinateurs et accessoires neufs, garantis, au juste prix. En boutique à Treichville ou livrés chez vous.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/categorie/smartphones" className="btn btn-light">Voir les smartphones</Link>
-              <a href={whatsappLink(SITE.whatsapp, "Bonjour IvoireTech, je cherche un produit.")} target="_blank" rel="noopener noreferrer" className="btn btn-ghost !border-white/40 !text-white">Demander sur WhatsApp</a>
-            </div>
-          </div>
-          <div className="relative flex h-72 items-end justify-center md:h-96" aria-hidden="true">
-            <ProductVisual kind="phone" tone="#2fa7ff" className="h-56 w-40 -rotate-6 md:h-72 md:w-52" />
-            <ProductVisual kind="phone" tone="#0b1f3a" className="-mx-16 h-64 w-44 md:h-80 md:w-56" />
-            <ProductVisual kind="phone" tone="#17ab67" className="h-56 w-40 rotate-6 md:h-72 md:w-52" />
-          </div>
-        </div>,
-        ...(top ? [
-        <div key="s2" className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:py-24">
-          <div>
-            <p className="inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-sky">À la une chez IvoireTech</p>
-            <h2 className="mt-4 text-4xl font-extrabold tracking-tight md:text-6xl">{top.brand} <span className="text-brand-gradient">{top.name}</span></h2>
-            <p className="mt-4 text-lg text-[#c9d6ea]">À partir de <span className="text-2xl font-extrabold text-white">{fcfa(fromPrice(top))}</span></p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={`/produit/${top.slug}`} className="btn btn-light">Voir le produit</Link>
-              <Link href="/categorie/smartphones" className="btn btn-ghost !border-white/40 !text-white">Tous les smartphones</Link>
-            </div>
-          </div>
-          <div className="flex h-72 items-center justify-center md:h-96" aria-hidden="true">
-            <ProductImage p={top} className="h-full w-full max-w-sm" />
-          </div>
-        </div>] : []),
-        <div key="s3" className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:py-24">
-          <div>
-            <p className="inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-sky">Notre boutique</p>
-            <h2 className="mt-4 text-4xl font-extrabold tracking-tight md:text-6xl">Venez nous voir à <span className="text-brand-gradient">Treichville.</span></h2>
-            <p className="mt-4 max-w-md text-lg leading-relaxed text-[#c9d6ea]">{SITE.address}. Retrait gratuit en boutique, livraison partout à Abidjan.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={`tel:+${SITE.whatsapp}`} className="btn btn-light">Appeler le {SITE.phoneDisplay}</a>
-              <a href={whatsappLink(SITE.whatsapp, "Bonjour IvoireTech, je souhaite passer en boutique.")} target="_blank" rel="noopener noreferrer" className="btn btn-ghost !border-white/40 !text-white">Écrire sur WhatsApp</a>
-            </div>
-          </div>
-          <div className="flex h-72 items-center justify-center md:h-96" aria-hidden="true">
-            <LogoMark size={260} id="hero" />
-          </div>
-        </div>,
-      ]} />
+      {banners.length > 0 && <HeroCarousel slides={banners.map((b, k) => (
+        <HeroSlide key={b.id} b={b} product={b.product ? PRODUCTS.find((p) => p.slug === b.product) : undefined} whatsapp={SITE.whatsapp} first={k === 0} />
+      ))} />}
 
       <section className="mx-auto max-w-6xl px-4 pt-16">
         <h2 className="text-3xl font-bold tracking-tight">Nos catégories</h2>

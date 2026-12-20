@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { checkPassword, endSession, requireAdmin, startSession } from "@/lib/auth";
 import { CATEGORIES, type Product, type Variant } from "@/lib/catalogue";
 import { getAllProducts, getSettings, saveImage, saveProducts, saveSettings } from "@/lib/store";
-import type { DeliveryZone } from "@/lib/site";
+import type { Banner, DeliveryZone } from "@/lib/site";
 
 export type FormState = { error?: string; ok?: string } | undefined;
 
@@ -186,4 +186,43 @@ export async function updateSettings(_: FormState, form: FormData): Promise<Form
   });
   revalidatePath("/", "layout");
   return { ok: "Réglages enregistrés. Le site est à jour." };
+}
+
+// ---------- Bannières de l'accueil ----------
+const SAFE_HREF = /^(\/(?!\/)[^\s]*|tel:\+?[0-9 ]{6,20}|https:\/\/[^\s]+)$/;
+const clip = (v: unknown, n: number) => String(v ?? "").trim().slice(0, n);
+
+export async function saveBanners(_: FormState, form: FormData): Promise<FormState> {
+  await requireAdmin();
+  try {
+    let raw: (Partial<Banner> & { k?: string })[] = [];
+    try { raw = JSON.parse(String(form.get("banners") ?? "[]")); } catch { return { error: "Bannières illisibles." }; }
+    if (!Array.isArray(raw) || raw.length > 8) return { error: "8 bannières au maximum." };
+    const [current, products] = await Promise.all([getSettings(), getAllProducts()]);
+    const known = new Set((current.banners ?? []).map((b) => b.image).filter(Boolean) as string[]);
+    const banners: Banner[] = [];
+    for (const [n, b] of raw.entries()) {
+      const product = b.product && products.some((p) => p.slug === b.product) ? b.product : null;
+      const ctaHref = clip(b.ctaHref, 200);
+      if (ctaHref && !SAFE_HREF.test(ctaHref)) return { error: `Bannière ${n + 1} : le lien doit commencer par /, tel: ou https://` };
+      let image = typeof b.image === "string" && known.has(b.image) ? b.image : null;
+      const file = b.k && /^[a-z0-9]{1,16}$/.test(b.k) ? form.get(`bannerImage-${b.k}`) : null;
+      if (file instanceof File && file.size > 0) image = await storeImage(file, "banniere");
+      const banner: Banner = {
+        id: b.id && /^[a-z0-9-]{1,40}$/.test(b.id) ? b.id : `b-${randomBytes(3).toString("hex")}`,
+        active: b.active !== false,
+        tag: clip(b.tag, 50), title: clip(b.title, 60), highlight: clip(b.highlight, 60), text: clip(b.text, 200),
+        ctaLabel: clip(b.ctaLabel, 40), ctaHref, image, product,
+        visual: b.visual === "logo" ? "logo" : "phones",
+      };
+      if (!banner.product && !banner.title && !banner.highlight && !banner.image) return { error: `Bannière ${n + 1} : ajoutez un titre, une image ou un produit.` };
+      if (banner.ctaLabel && !banner.ctaHref && !banner.product) return { error: `Bannière ${n + 1} : indiquez le lien du bouton.` };
+      banners.push(banner);
+    }
+    await saveSettings({ ...current, banners });
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "Erreur lors de l'enregistrement." };
+  }
+  revalidatePath("/", "layout");
+  redirect("/admin/bannieres?ok=1");
 }

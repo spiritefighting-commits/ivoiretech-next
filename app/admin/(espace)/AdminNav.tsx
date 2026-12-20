@@ -6,6 +6,7 @@ const ITEMS = [
   { href: "/admin", label: "Tableau de bord" },
   { href: "/admin/produits", label: "Produits" },
   { href: "/admin/produits/nouveau", label: "Ajouter un produit" },
+  { href: "/admin/bannieres", label: "Bannières de l'accueil" },
   { href: "/admin/reglages", label: "Réglages du site" },
 ];
 
