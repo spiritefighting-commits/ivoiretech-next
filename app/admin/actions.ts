@@ -50,7 +50,7 @@ const IMAGE_TYPES: Record<string, { ext: string; magic: (b: Buffer) => boolean }
 
 async function storeImage(file: File, slug: string): Promise<string> {
   const t = IMAGE_TYPES[file.type];
-  if (!t) throw new Error("Photo : formats acceptés JPG, PNG ou WebP.");
+  if (!t) throw new Error("Photo : ce format n'a pas pu être converti par votre navigateur. Essayez une photo JPG ou PNG.");
   if (file.size > 5 * 1024 * 1024) throw new Error("Photo : 5 Mo maximum.");
   const buf = Buffer.from(await file.arrayBuffer());
   if (!t.magic(buf)) throw new Error("Photo : le fichier n'est pas une image valide.");
@@ -214,6 +214,7 @@ export async function saveBanners(_: FormState, form: FormData): Promise<FormSta
         tag: clip(b.tag, 50), title: clip(b.title, 60), highlight: clip(b.highlight, 60), text: clip(b.text, 200),
         ctaLabel: clip(b.ctaLabel, 40), ctaHref, image, product,
         visual: b.visual === "logo" ? "logo" : "phones",
+        layout: b.layout === "full" ? "full" : "side",
       };
       if (!banner.product && !banner.title && !banner.highlight && !banner.image) return { error: `Bannière ${n + 1} : ajoutez un titre, une image ou un produit.` };
       if (banner.ctaLabel && !banner.ctaHref && !banner.product) return { error: `Bannière ${n + 1} : indiquez le lien du bouton.` };

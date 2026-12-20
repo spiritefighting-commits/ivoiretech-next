@@ -15,6 +15,29 @@ export function HeroSlide({ b, product, whatsapp, first }: { b: Banner; product?
   const image = b.image ?? (product ? mainImage(product) : null);
   const H = first ? "h1" : "h2";
   const external = /^(https?:|tel:)/.test(ctaHref);
+  const hasText = Boolean(b.tag || title || highlight || text);
+  if (b.layout === "full" && image) {
+    return (
+      <div className="relative h-full min-h-[420px] md:min-h-[560px]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={image} alt={hasText ? "" : `${title} ${highlight}`.trim() || "Bannière IvoireTech"} className="absolute inset-0 h-full w-full object-cover" />
+        {hasText && <div className="absolute inset-0 bg-gradient-to-r from-[#0b1f3a]/85 via-[#0b1f3a]/50 to-transparent" />}
+        <div className="relative mx-auto flex min-h-[420px] max-w-6xl flex-col justify-center px-4 pb-20 pt-16 md:min-h-[560px]">
+          {b.tag && <p className="w-fit rounded-full bg-gradient-to-r from-sky to-leaf px-3 py-1 text-xs font-bold uppercase tracking-wide text-navy">{b.tag}</p>}
+          {(title || highlight) && <H className="mt-4 max-w-2xl text-4xl font-extrabold tracking-tight md:text-6xl">{title} {highlight && <span className="text-brand-gradient">{highlight}</span>}</H>}
+          {text && <p className="mt-4 max-w-md text-lg leading-relaxed text-[#e3ebf6]">{text}</p>}
+          {ctaLabel && ctaHref && (
+            <div className="mt-8">
+              {external
+                ? <a href={ctaHref} className="btn btn-light" {...(ctaHref.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{ctaLabel}</a>
+                : <Link href={ctaHref} className="btn btn-light">{ctaLabel}</Link>}
+            </div>
+          )}
+        </div>
+        {!hasText && ctaHref && !ctaLabel && <a href={ctaHref} className="absolute inset-0" aria-label="Voir l'offre" />}
+      </div>
+    );
+  }
   return (
     <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-20 pt-16 md:grid-cols-2 md:pb-24 md:pt-24">
       <div>

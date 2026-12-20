@@ -15,6 +15,7 @@ export type Banner = {
   image: string | null;
   product: string | null;
   visual: "phones" | "logo";
+  layout?: "side" | "full"; // image à droite du texte, ou image sur toute la bannière
 };
 
 export type Settings = {

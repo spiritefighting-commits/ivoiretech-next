@@ -55,7 +55,15 @@ export function BannersForm({ banners, products }: { banners: Banner[]; products
                     ? <img src={r.preview || r.image!} alt="" className="h-full w-full object-contain" />
                     : <span>{prod ? "Photo du produit" : r.visual === "logo" ? "Logo iT" : "Dessin de téléphones"}</span>}
                 </div>
-                <input name={`bannerImage-${r.k}`} type="file" accept="image/jpeg,image/png,image/webp" onChange={async (e) => { const f = await shrinkInput(e.currentTarget); set(i, "preview", f ? URL.createObjectURL(f) : undefined); }} className="mt-2 block w-full text-xs" />
+                <input name={`bannerImage-${r.k}`} type="file" accept="image/*" onChange={async (e) => { const f = await shrinkInput(e.currentTarget, 2400); set(i, "preview", f ? URL.createObjectURL(f) : undefined); }} className="mt-2 block w-full text-xs" />
+                {(r.image || r.preview || prod) && (
+                  <label className="mt-2 block text-xs">Affichage de l'image
+                    <select value={r.layout ?? "side"} onChange={(e) => set(i, "layout", e.target.value as Row["layout"])} className="field mt-1 !min-h-9 text-sm">
+                      <option value="side">À droite du texte</option>
+                      <option value="full">Toute la bannière</option>
+                    </select>
+                  </label>
+                )}
                 {(r.image || r.preview) && <button type="button" onClick={() => setRows((x) => x.map((y, j) => (j === i ? { ...y, image: null, preview: undefined } : y)))} className="mt-1 text-xs text-mute underline">Retirer l&apos;image</button>}
                 {!prod && !r.image && !r.preview && (
                   <label className="mt-2 block text-xs">Sans image, afficher :
@@ -74,7 +82,7 @@ export function BannersForm({ banners, products }: { banners: Banner[]; products
         <button type="button" disabled={rows.length >= 8} onClick={() => setRows((r) => [...r, blank()])} className="btn btn-ghost">+ Ajouter une bannière</button>
         <button disabled={pending} className="btn btn-dark disabled:opacity-50">{pending ? "Enregistrement…" : "Enregistrer les bannières"}</button>
       </div>
-      <p className="text-xs text-mute">Lien du bouton : une page du site (ex. /categorie/ordinateurs-portables), un numéro (tel:+2250715987580) ou une adresse https://. Image : JPG, PNG ou WebP, réduite automatiquement, format large conseillé.</p>
+      <p className="text-xs text-mute">Lien du bouton : une page du site (ex. /categorie/ordinateurs-portables), un numéro (tel:+2250715987580) ou une adresse https://. Image : n'importe quelle photo, de n'importe quelle taille. Elle est redimensionnée automatiquement. « Toute la bannière » : l'image remplit toute la largeur et le texte s'affiche par-dessus (laissez les textes vides pour une image seule).</p>
       {state?.error && <p role="alert" className="rounded-2xl bg-[#fdecea] p-4 text-sm text-[#b3261e]">{state.error}</p>}
     </form>
   );

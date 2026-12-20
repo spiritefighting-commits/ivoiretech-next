@@ -72,7 +72,7 @@ export function ProductForm({ product }: { product?: Product }) {
                       // eslint-disable-next-line @next/next/no-img-element
                       ? <img src={r.preview || r.image} alt={`Photo ${r.color}`} className="h-full w-full object-contain" />
                       : <span>+ Photo</span>}
-                    <input name={`variantImage-${r.k}`} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only"
+                    <input name={`variantImage-${r.k}`} type="file" accept="image/*" className="sr-only"
                       onChange={async (e) => { const f = await shrinkInput(e.currentTarget); set(i, "preview", f ? URL.createObjectURL(f) : undefined); }} />
                   </label>
                   {(r.preview || r.image) && <button type="button" className="text-xs text-mute underline hover:text-[#b3261e]" onClick={() => setRows((x) => x.map((y, j) => (j === i ? { ...y, image: undefined, preview: undefined } : y)))}>Retirer</button>}
@@ -104,8 +104,8 @@ export function ProductForm({ product }: { product?: Product }) {
               ? <img src={preview} alt="Aperçu" className="h-full w-full object-contain" />
               : <ProductImage p={{ image: product?.image ?? null, kind, tone: product?.tone ?? "#3a3a3c", brand: product?.brand ?? "", name: product?.name ?? "" }} className="h-full w-full" />}
           </div>
-          <input name="image" type="file" accept="image/jpeg,image/png,image/webp" onChange={async (e) => { const f = await shrinkInput(e.currentTarget); setPreview(f ? URL.createObjectURL(f) : null); }} className="mt-3 block w-full text-sm" />
-          <p className="mt-1 text-xs text-mute">JPG, PNG ou WebP. Les grandes photos sont réduites automatiquement. Fond blanc conseillé.</p>
+          <input name="image" type="file" accept="image/*" onChange={async (e) => { const f = await shrinkInput(e.currentTarget); setPreview(f ? URL.createObjectURL(f) : null); }} className="mt-3 block w-full text-sm" />
+          <p className="mt-1 text-xs text-mute">Toute photo, de toute taille : elle est redimensionnée automatiquement. Fond blanc conseillé.</p>
           {product?.image && <label className="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" name="removeImage" /> Retirer la photo actuelle</label>}
           <label className="mt-4 flex items-center justify-between text-sm">Couleur du dessin (sans photo)<input type="color" name="tone" defaultValue={product?.tone ?? "#3a3a3c"} className="h-9 w-12" /></label>
         </section>
