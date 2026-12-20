@@ -18,6 +18,15 @@ create table if not exists public.settings (
 alter table public.products enable row level security;
 alter table public.settings enable row level security;
 
+-- Factures (données clients : jamais publiques)
+create table if not exists public.invoices (
+  id text primary key,
+  seq integer not null unique,
+  data jsonb not null,
+  created_at timestamptz not null default now()
+);
+alter table public.invoices enable row level security;
+
 -- Photos produits : dossier public en lecture, écriture réservée au serveur.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('produits', 'produits', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])

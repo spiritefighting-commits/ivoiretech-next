@@ -44,3 +44,12 @@ body { background: #f7faff; color: var(--color-ink); }
 .field:focus, .btn:focus-visible, a:focus-visible { outline: 2px solid #2fa7ff; outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Impression des factures : seule la facture est imprimée, couleurs conservées. */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body, .min-h-screen { background: #fff !important; min-height: 0 !important; }
+  aside, nav, .print\:hidden { display: none !important; }
+  main { padding: 0 !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

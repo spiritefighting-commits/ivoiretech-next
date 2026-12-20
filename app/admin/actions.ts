@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { checkPassword, endSession, requireAdmin, startSession } from "@/lib/auth";
 import { CATEGORIES, type Product, type Variant } from "@/lib/catalogue";
-import { getAllProducts, getSettings, saveImage, saveProducts, saveSettings } from "@/lib/store";
+import { addInvoice, getAllProducts, getInvoice, getSettings, saveImage, saveProducts, saveSettings, updateInvoice } from "@/lib/store";
+import { invoiceNumber, PAYMENT_METHODS, type Invoice, type InvoiceStatus } from "@/lib/invoice";
 import type { Banner, DeliveryZone } from "@/lib/site";
 
 export type FormState = { error?: string; ok?: string } | undefined;
@@ -226,4 +227,61 @@ export async function saveBanners(_: FormState, form: FormData): Promise<FormSta
   }
   revalidatePath("/", "layout");
   redirect("/admin/bannieres?ok=1");
+}
+
+// ---------- Factures ----------
+const STATUSES: InvoiceStatus[] = ["payee", "a-payer", "annulee"];
+
+export async function createInvoice(_: FormState, form: FormData): Promise<FormState> {
+  await requireAdmin();
+  let id = "";
+  try {
+    const name = clip(form.get("customerName"), 80);
+    if (!name) return { error: "Indiquez le nom du client." };
+    let raw: { label?: unknown; qty?: unknown; unitPrice?: unknown }[] = [];
+    try { raw = JSON.parse(String(form.get("lines") ?? "[]")); } catch { return { error: "Lignes illisibles." }; }
+    const lines: Invoice["lines"] = [];
+    for (const [n, l] of raw.entries()) {
+      const label = clip(l.label, 160);
+      const qty = toInt(l.qty);
+      const unitPrice = toInt(l.unitPrice);
+      if (!label && !String(l.unitPrice ?? "").trim()) continue;
+      if (!label) return { error: `Ligne ${n + 1} : indiquez la désignation.` };
+      if (Number.isNaN(qty) || qty < 1 || qty > 999) return { error: `Ligne ${n + 1} : quantité invalide.` };
+      if (Number.isNaN(unitPrice)) return { error: `Ligne ${n + 1} : prix invalide.` };
+      lines.push({ label, qty, unitPrice });
+    }
+    if (lines.length === 0) return { error: "Ajoutez au moins un article." };
+    const discount = String(form.get("discount") ?? "").trim() ? toInt(form.get("discount")) : 0;
+    const delivery = String(form.get("delivery") ?? "").trim() ? toInt(form.get("delivery")) : 0;
+    if (Number.isNaN(discount) || Number.isNaN(delivery)) return { error: "Remise ou livraison invalide." };
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(String(form.get("date"))) ? String(form.get("date")) : new Date().toISOString().slice(0, 10);
+    const payment = String(form.get("payment") ?? "");
+    const status = String(form.get("status") ?? "") as InvoiceStatus;
+    const inv = await addInvoice((seq) => ({
+      id: `f-${randomBytes(6).toString("hex")}`,
+      seq,
+      number: invoiceNumber(Number(date.slice(0, 4)), seq),
+      date,
+      customer: { name, phone: clip(form.get("customerPhone"), 30), address: clip(form.get("customerAddress"), 160) },
+      lines, discount, delivery,
+      payment: PAYMENT_METHODS.includes(payment) ? payment : "",
+      status: STATUSES.includes(status) ? status : "payee",
+      note: clip(form.get("note"), 300),
+      createdAt: new Date().toISOString(),
+    }));
+    id = inv.id;
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "Erreur lors de l'enregistrement." };
+  }
+  redirect(`/admin/factures/${id}?ok=1`);
+}
+
+export async function setInvoiceStatus(form: FormData) {
+  await requireAdmin();
+  const inv = await getInvoice(String(form.get("id") ?? ""));
+  const status = String(form.get("status") ?? "") as InvoiceStatus;
+  if (!inv || !STATUSES.includes(status)) return;
+  await updateInvoice({ ...inv, status });
+  revalidatePath("/admin/factures", "layout");
 }
